@@ -1,0 +1,31 @@
+{
+  "id": "conceptclip-explainable-biomedical-foundation-model",
+  "title": "An explainable biomedical foundation model via large-scale concept-enhanced vision–language pretraining",
+  "authors": [
+    "Yuxiang Nie",
+    "Sunan He",
+    "Yequan Bie",
+    "Yihui Wang",
+    "Zhixuan Chen",
+    "Shu Yang",
+    "Zhiyuan Cai",
+    "Linshan Wu",
+    "Hongmei Wang",
+    "Xi Wang",
+    "Ngai Shing Cheng",
+    "Luyang Luo"
+  ],
+  "venue": "Nature Biomedical Engineering",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41551-026-01764-x",
+  "abstract": "Artificial intelligence for medical imaging is required to be accurate and interpretable to clinicians. However, current multimodal biomedical foundation models often prioritize performance over explainability. Here we present ConceptCLIP, an explainable biomedical foundation model that achieves state-of-the-art diagnostic accuracy while delivering human-interpretable explanations across diverse imaging modalities. We curate MedConcept-23M, a large-scale dataset comprising 23 million biomedical image-text-concept triplets. Leveraging this dataset, we pretrain ConceptCLIP via joint image-text and region-concept alignment for precise and interpretable medical image analysis. Across a large-scale benchmark covering 78 datasets in 10 imaging modalities, ConceptCLIP demonstrates superior diagnostic performance while providing human-understandable explanations. In a clinician user study spanning three modalities, the concept-based explanations provided by ConceptCLIP help clinicians verify model predictions and identify potential errors. As an explainable biomedical foundation model, ConceptCLIP represents a critical milestone towards the widespread clinical adoption of AI, thereby advancing trustworthy AI in medicine.",
+  "axes": [
+    "설명가능성·감사",
+    "임상의 판독 연구"
+  ],
+  "takeaway": "ConceptCLIP은 78개 데이터셋에서 우수한 진단 성능과 개념 기반 설명을 제공하며, 임상의 연구에서 설명이 모델 예측 검증과 오류 발견에 도움이 되었다.",
+  "relevance": "우리 뷰어는 Grad-CAM 히트맵으로 소견 근거 영역을 표시하는데, 코호트의 비정상 소견(약 47%, 침윤 21건 단독 등)에 대해 영역-개념 정렬 설명이 히트맵보다 임상의 검증에 유용한지 비교할 만한 기준을 제공한다.",
+  "caveat": "여러 모달리티를 아우르는 벤치마크이며 흉부 X선 단독 성능은 별도 확인이 필요하고, 우리 데이터로는 임상의 사용자 연구 결과를 재현할 수 없다.",
+  "check": "개념 기반 설명이 Grad-CAM 대비 결절·침윤 같은 희소 소견의 오판을 임상의가 더 잘 가려내게 하는가?"
+}

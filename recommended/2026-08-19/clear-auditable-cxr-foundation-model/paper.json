@@ -1,0 +1,31 @@
+{
+  "id": "clear-auditable-cxr-foundation-model",
+  "title": "CLEAR: an auditable foundation model for radiology grounded in clinical concepts",
+  "authors": [
+    "Tianyu Han",
+    "Riga Wu",
+    "Yu Tian",
+    "Firas Khader",
+    "Lisa C. Adams",
+    "Keno K. Bressem",
+    "Christos A. Davatzikos",
+    "Jakob Nikolas Kather",
+    "Li Shen",
+    "David A. Mankoff",
+    "Eduardo Mortani Barbosa",
+    "Daniel Truhn"
+  ],
+  "venue": "Nature Biomedical Engineering",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41551-026-01741-4",
+  "abstract": "‘Black box’ deep learning models for medical image interpretation limit clinical trust and analysis of performance degradation. Here we introduce Concept-Level Embeddings for Auditable Radiology (CLEAR), an auditable foundation model based on clinical concepts. Trained on over 0.87 million image–report pairs from 239,391 patients, CLEAR learns a visual representation and projects chest X-rays into a semantically rich space defined by large language model embeddings, making every prediction decomposable into weighted contributions from individual radiological observations. External validation on four large, physician-annotated datasets from the United States, Europe and Asia shows that CLEAR not only achieves state-of-the-art classification performance but also enables applications: auditable zero-shot pathology detection, systematic identification of radiological confounders and the creation of expert-level concept bottleneck models from data-driven concepts. By integrating clinical knowledge directly into its reasoning process, CLEAR offers a framework for robust model auditing, safer deployment and enhanced physician–AI collaboration, advancing towards trustworthy medical AI.",
+  "axes": [
+    "기관 간 일반화",
+    "설명가능성·감사"
+  ],
+  "takeaway": "CLEAR는 흉부 X선 예측을 임상 개념별 기여도로 분해해 외부 4개 데이터셋에서 최고 수준의 분류 성능과 교란요인 식별을 보였다.",
+  "relevance": "우리 코호트는 272건(환자 153명) 전부 5개 기관(INST01–05)에 걸쳐 있고 AP 88건·PA 184건이 섞여 있어 기관·촬영체위 교란이 실제로 존재할 수 있다. 소견 라벨은 정상 145건(약 53%)과 침윤·무기폐·결절 등 다수의 복합 라벨로 구성돼 개념 단위 감사에 적합하다.",
+  "caveat": "외부 검증은 대규모 물리 데이터에서 이루어졌고, 우리 코호트는 규모가 작고 합성 표시 데이터라 CLEAR의 성능이나 교란요인 탐지력을 재현·확증할 수는 없다.",
+  "check": "AP/PA 촬영체위나 기관 차이가 현재 DenseNet 예측 오류의 개념 수준 교란요인으로 나타나는지 CLEAR식 감사로 확인할 수 있는가?"
+}
