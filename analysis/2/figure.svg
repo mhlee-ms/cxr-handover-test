@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" font-family="sans-serif" font-size="12">
+<text x="260" y="20" text-anchor="middle" font-size="14" font-weight="bold">촬영체위별 방문 유형 구성 (검사 수)</text>
+<line x1="70" x2="480" y1="290.0" y2="290.0" stroke="#ddd"/><text x="64" y="294.0" text-anchor="end">0</text>
+<line x1="70" x2="480" y1="230.0" y2="230.0" stroke="#ddd"/><text x="64" y="234.0" text-anchor="end">50</text>
+<line x1="70" x2="480" y1="170.0" y2="170.0" stroke="#ddd"/><text x="64" y="174.0" text-anchor="end">100</text>
+<line x1="70" x2="480" y1="110.0" y2="110.0" stroke="#ddd"/><text x="64" y="114.0" text-anchor="end">150</text>
+<line x1="70" x2="480" y1="50.0" y2="50.0" stroke="#ddd"/><text x="64" y="54.0" text-anchor="end">200</text>
+<text x="18" y="160" transform="rotate(-90 18 160)" text-anchor="middle">검사 수 (건)</text>
+<rect x="130" y="275.6" width="90" height="14.399999999999999" fill="#d9534f"/><text x="175" y="286.8" text-anchor="middle" fill="#000">12</text>
+<rect x="130" y="246.8" width="90" height="28.799999999999997" fill="#f0ad4e"/><text x="175" y="265.2" text-anchor="middle" fill="#000">24</text>
+<rect x="130" y="214.4" width="90" height="32.4" fill="#5bc0de"/><text x="175" y="234.6" text-anchor="middle" fill="#000">27</text>
+<rect x="130" y="184.4" width="90" height="30.0" fill="#5cb85c"/><text x="175" y="203.4" text-anchor="middle" fill="#000">25</text>
+<text x="175" y="308" text-anchor="middle">AP (n=88)</text>
+<rect x="300" y="242.0" width="90" height="48.0" fill="#d9534f"/><text x="345" y="270.0" text-anchor="middle" fill="#000">40</text>
+<rect x="300" y="182.0" width="90" height="60.0" fill="#f0ad4e"/><text x="345" y="216.0" text-anchor="middle" fill="#000">50</text>
+<rect x="300" y="113.60000000000001" width="90" height="68.39999999999999" fill="#5bc0de"/><text x="345" y="151.8" text-anchor="middle" fill="#000">57</text>
+<rect x="300" y="69.20000000000002" width="90" height="44.4" fill="#5cb85c"/><text x="345" y="95.40000000000002" text-anchor="middle" fill="#000">37</text>
+<text x="345" y="308" text-anchor="middle">PA (n=184)</text>
+<rect x="410" y="60" width="12" height="12" fill="#d9534f"/><text x="428" y="70">응급</text>
+<rect x="410" y="80" width="12" height="12" fill="#f0ad4e"/><text x="428" y="90">입원</text>
+<rect x="410" y="100" width="12" height="12" fill="#5bc0de"/><text x="428" y="110">외래</text>
+<rect x="410" y="120" width="12" height="12" fill="#5cb85c"/><text x="428" y="130">원격</text>
+<text x="260" y="330" text-anchor="middle">x축: 촬영체위</text>
+</svg>
