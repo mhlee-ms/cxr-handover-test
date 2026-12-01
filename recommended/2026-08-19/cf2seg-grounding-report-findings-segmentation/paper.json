@@ -1,0 +1,31 @@
+{
+  "id": "cf2seg-grounding-report-findings-segmentation",
+  "title": "Grounding Radiology Report Findings into Medical Image Segmentation",
+  "authors": [
+    "Suyang Xi",
+    "Songtao Hu",
+    "Shansong Wang",
+    "Hong Ding",
+    "Yuheng Li",
+    "Wenfeng He",
+    "Kuo Zhang",
+    "Luke del Balzo",
+    "Chong Zhong",
+    "Mingzhe Hu",
+    "Catherine C. Liu",
+    "Yunhao Liu"
+  ],
+  "venue": "npj Digital Medicine",
+  "year": 2026,
+  "source": "OpenAlex",
+  "url": "https://doi.org/10.1038/s41746-026-03051-0",
+  "abstract": "Routine radiology practice documents abnormalities primarily in narrative reports rather than pixel-level annotations. However, many clinically important analyses require spatially localized evidence. This mismatch limits the reuse of large-scale image-report archives for spatially resolved quantitative analysis, as heterogeneous clinical findings cannot be directly translated into consistent spatial representations. We therefore present Clinical-Findings-Guided Segmentation (CF2Seg), a chest X-ray segmentation framework that learns spatial representations directly from full radiology findings. We further curate a multi-source benchmark comprising 53,386 examinations, each paired with expert spatial annotations and corresponding reports across diverse thoracic pathologies and institutions. CF2Seg uses a dual-stage text-image fusion strategy in which report findings guide feature formation and are revisited during decoding to improve boundary delineation across scales. On a unified multi-source benchmark, CF2Seg achieves strong overall performance and remains stable under clinically realistic variation, including distribution shift, annotation scarcity, and clinically realistic image and report perturbations. Beyond segmentation accuracy, CF2Seg-derived masks preserve proportional lesion-burden trends with strong agreement to expert annotations, supporting retrospective spatial annotation and quantitative reuse of large-scale clinical image-report archives.",
+  "axes": [
+    "병변 위치 표시",
+    "기관 간 일반화"
+  ],
+  "takeaway": "CF2Seg는 영상의학 보고서 소견만으로 흉부 X선 분할을 학습해 분포 변화·주석 부족 상황에서도 안정적이고 병변 부담 추세가 전문가 주석과 잘 일치한다.",
+  "relevance": "우리 데이터는 보고서 텍스트와 소견 라벨이 있으나 픽셀 단위 주석이 없어 히트맵의 위치 타당성을 검증할 수단이 없다. 이 접근은 272건의 보고서-영상 쌍을 공간 근거 평가에 재활용할 가능성을 시사한다.",
+  "caveat": "우리 코호트에는 전문가 분할 주석이 없어 분할 정확도나 병변 부담 일치도를 확인할 수 없고 보고서 품질도 별도 검토가 필요하다.",
+  "check": "보고서 기반 분할 마스크로 Grad-CAM 영역의 결절·삼출 위치 일치도를 정량 평가할 수 있는가?"
+}
