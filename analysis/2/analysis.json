@@ -24,7 +24,26 @@
   ],
   "figure": "",
   "note": "AP/PA 성능 차이 자체(AUROC, 민감도, 신뢰구간)는 이 PR에서 계산하지 않았고 병합 후 CXR Lens 결과로 확인해야 한다. 방문 유형은 중증도의 약한 대리 지표이며, 모든 소견은 가설 생성 수준이다.",
-  "checks": [],
+  "checks": [
+    {
+      "ok": true,
+      "name": "출처 실재",
+      "by": "모델",
+      "detail": "Crossref DOI metadata and the OpenAlex abstract confirm the title, Han et al. author list, Nature Biomedical Engineering, 2026-07-22 publication date, over 0.87 million image-report pairs, 239,391 patients, and four external physician-annotated datasets. The publisher page was inaccessible, so the abstract was verified through OpenAlex and Crossref."
+    },
+    {
+      "ok": true,
+      "name": "데이터 분석",
+      "by": "모델",
+      "detail": "Independent read-only queries against llm.hospital reproduced all reported cohort, visit, acute-stratum, institution/device, label-count, mean-age, label-density, and paired-patient values, including 272/153, AP 88/56 and PA 184/130, acute 36/88 versus 90/184, abnormal 45/88 versus 82/184, and 33 paired patients."
+    },
+    {
+      "ok": false,
+      "name": "이전 에이전트",
+      "by": "모델",
+      "detail": "The approved presentation plan requires a first summary card containing the question, cohort size, and limitations before the dashboard sections. README.md instead opens with paper metadata and a paper-results section, and has no such summary card; the required presentation order is therefore not followed."
+    }
+  ],
   "cxr": {
     "question": "현재 DenseNet121의 이상 소견 및 소견별 성능이 AP와 PA에서 신뢰구간을 고려했을 때 다른가?",
     "runs": [
