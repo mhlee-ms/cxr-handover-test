@@ -1,0 +1,54 @@
+{
+  "paper": "clear-auditable-cxr-foundation-model",
+  "verdict": "불충분",
+  "summary": "CLEAR는 87만 쌍의 영상-보고서로 학습한 개념 기반 기반모델로, 예측을 임상 개념별 기여도로 분해하고 교란요인(촬영 조건 등)을 식별한다. 우리 맥락에서는 이 방법 자체가 아니라 'AP/PA 성능 차이가 촬영 기법 때문인가 환자 상태 때문인가'라는 질문만 코호트 수준에서 점검했다.",
+  "datasets": ["논문 외부 검증용 미국·유럽·아시아 4개 대규모 의사 주석 흉부 X선 데이터셋"],
+  "dataset_note": "개념 분해와 교란요인 식별에는 영상-보고서 쌍 대규모 학습 데이터와 CLEAR 가중치, 소견 단위 의사 주석이 필요하다.",
+  "diffs": [
+    { "ok": false, "text": "CLEAR 가중치와 개념 임베딩이 없어 논문 방법을 그대로 재현할 수 없다 (현재 DenseNet121만 사용 가능)." },
+    { "ok": false, "text": "272건/153명 전부 합성 표시 데이터이고 규모가 작아 교란요인 효과 추정이 불안정하다." },
+    { "ok": false, "text": "중증도 점수가 없다. 방문 유형(응급·입원=급성)과 라벨 수만 대리 지표로 쓸 수 있다." },
+    { "ok": false, "text": "AP 88건에서 라벨별 양성은 대부분 5건 미만(결절 2, 기흉 3, 심비대 2)이라 소견별 AP/PA 비교는 서술 수준이다." },
+    { "ok": true, "text": "AP 88건/PA 184건, 5개 기관·9개 장비에 고르게 분포해 기관·촬영체위 교란을 교차표로 볼 수 있다." },
+    { "ok": true, "text": "AP가 더 중증이라는 증거는 약하다: 급성 방문 비율 AP 41% vs PA 49%, 이상 소견 비율 AP 51% vs PA 45%." },
+    { "ok": true, "text": "같은 환자의 반복 검사(33명이 AP·PA 모두 보유)를 환자 단위 부트스트랩으로 다룰 수 있는 식별자가 있다." }
+  ],
+  "insight": "논문의 개념 수준 감사는 이 코호트에서 재현할 수 없지만, 코호트 구성상 AP가 더 급성인 환자군이라는 근거는 없다(급성 비율 AP 41% < PA 49%). 따라서 CXR Lens에서 AP와 PA의 성능 차이가 관찰된다면 단순한 급성도 차이보다는 촬영 기법·라벨 구성 차이를 먼저 의심해 볼 가설이 생긴다. 단, 라벨 수는 AP가 더 많아(이상 검사당 평균 1.73 vs 1.43) 복합 소견 차이는 남는다.",
+  "evidence": [
+    { "label": "규모", "value": "272건/153명, 전부 합성 표시" },
+    { "label": "촬영체위", "value": "AP 88건/56명 · PA 184건/130명" },
+    { "label": "급성 방문(응급+입원)", "value": "AP 36/88 (41%) · PA 90/184 (49%)" },
+    { "label": "이상 소견 비율", "value": "AP 45/88 (51%) · PA 82/184 (45%)" },
+    { "label": "이상 검사당 평균 라벨 수", "value": "AP 78/45=1.73 · PA 117/82=1.43" },
+    { "label": "평균 연령", "value": "AP 47.9세 · PA 53.3세" }
+  ],
+  "figure": "",
+  "note": "AP/PA 성능 차이 자체(AUROC, 민감도, 신뢰구간)는 이 PR에서 계산하지 않았고 병합 후 CXR Lens 결과로 확인해야 한다. 방문 유형은 중증도의 약한 대리 지표이며, 모든 소견은 가설 생성 수준이다.",
+  "checks": [
+    {
+      "ok": true,
+      "name": "출처 실재",
+      "by": "모델",
+      "detail": "Crossref DOI metadata and the OpenAlex abstract confirm the title, Han et al. author list, Nature Biomedical Engineering, 2026-07-22 publication date, over 0.87 million image-report pairs, 239,391 patients, and four external physician-annotated datasets. The publisher page was inaccessible, so the abstract was verified through OpenAlex and Crossref."
+    },
+    {
+      "ok": true,
+      "name": "데이터 분석",
+      "by": "모델",
+      "detail": "Independent read-only queries against llm.hospital reproduced all reported cohort, visit, acute-stratum, institution/device, label-count, mean-age, label-density, and paired-patient values, including 272/153, AP 88/56 and PA 184/130, acute 36/88 versus 90/184, abnormal 45/88 versus 82/184, and 33 paired patients."
+    },
+    {
+      "ok": false,
+      "name": "이전 에이전트",
+      "by": "모델",
+      "detail": "The approved presentation plan requires a first summary card containing the question, cohort size, and limitations before the dashboard sections. README.md instead opens with paper metadata and a paper-results section, and has no such summary card; the required presentation order is therefore not followed."
+    }
+  ],
+  "cxr": {
+    "question": "현재 DenseNet121의 이상 소견 및 소견별 성능이 AP와 PA에서 신뢰구간을 고려했을 때 다른가?",
+    "runs": [
+      { "name": "ap", "view": "AP", "label": "", "weights": "all", "why": "AP 88건(이상 45건)으로 30건 이상이라 지표와 부트스트랩 신뢰구간을 볼 수 있다." },
+      { "name": "pa", "view": "PA", "label": "", "weights": "all", "why": "비교 대상: PA 184건(이상 82건)." }
+    ]
+  }
+}
